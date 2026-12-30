@@ -105,6 +105,16 @@ body:not(.on-detail) .top nav,body:not(.on-detail) footer{display:none}
 .note.swap>*{animation:show .5s both}
 @keyframes show{from{opacity:0}}
 
+/* 큰 화면: 서랍장은 가운데 70%, 양옆은 벽 */
+@media(min-width:1100px){
+  :root{--h:clamp(96px,17.5svh,190px)}
+  .hero>.wall{min-height:200px;padding-top:48px}
+  .hero>.counter,.hero>.cabinet,.hero>.biz{width:70%;margin-inline:auto}
+  .hero>.counter{width:calc(70% + 36px);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 70%,100% 100%,0 100%,0 70%)}
+  .hero>.cabinet,.hero>.biz{box-shadow:22px 10px 46px #5a383166,-6px 10px 26px #5a383133}
+}
+@media(min-width:1100px) and (max-height:700px){:root{--h:clamp(90px,16.2svh,190px)}}
+
 /* 버튼 */
 .btn{font:600 16px/1 Pretendard,sans-serif;min-height:52px;padding:0 28px;border:0;border-radius:2px;background:var(--green);color:var(--cream);cursor:pointer}
 .btn:hover{background:var(--green-deep)}
